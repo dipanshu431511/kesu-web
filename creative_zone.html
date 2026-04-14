@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creative Zone 🎨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Comic Neue', cursive;
+      background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+      animation: bounceIn 0.8s ease-out;
+    }
+
+    h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 3.5em;
+      color: #fff;
+      text-shadow: 4px 4px 8px rgba(0,0,0,0.3);
+      margin-bottom: 10px;
+      animation: rainbow 3s linear infinite;
+    }
+
+    @keyframes rainbow {
+      0% { color: #ff6b6b; }
+      25% { color: #4ecdc4; }
+      50% { color: #45b7d1; }
+      75% { color: #f7b731; }
+      100% { color: #ff6b6b; }
+    }
+
+    .subtitle {
+      font-size: 1.4em;
+      color: #fff;
+      font-weight: 700;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .activities-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-bottom: 30px;
+    }
+
+    .activity-card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      animation: fadeInUp 0.6s ease backwards;
+    }
+
+    .activity-card:nth-child(1) { animation-delay: 0.1s; }
+    .activity-card:nth-child(2) { animation-delay: 0.2s; }
+
+    .activity-card:hover {
+      transform: translateY(-15px) scale(1.05);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+
+    .activity-icon {
+      font-size: 5em;
+      margin-bottom: 15px;
+      animation: bounce 2s infinite;
+    }
+
+    .activity-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.8em;
+      color: #ff6b6b;
+      margin-bottom: 10px;
+    }
+
+    .activity-desc {
+      color: #666;
+      font-size: 1.1em;
+    }
+
+    .activity-container {
+      display: none;
+      background: white;
+      border-radius: 25px;
+      padding: 40px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+      animation: zoomIn 0.5s ease;
+    }
+
+    .activity-container.active {
+      display: block;
+    }
+
+    @keyframes zoomIn {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .activity-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .activity-header h2 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 2.5em;
+      color: #ff6b6b;
+      margin-bottom: 10px;
+      animation: pulse 2s infinite;
+    }
+
+    .drawing-tools {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .tool-btn {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-family: 'Comic Neue', cursive;
+      font-size: 1em;
+      font-weight: 700;
+      transition: all 0.3s ease;
+    }
+
+    .tool-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.5);
+    }
+
+    .tool-btn.active {
+      background: linear-gradient(135deg, #00b894, #00cec9);
+      transform: scale(1.1);
+    }
+
+    .color-picker {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      padding: 15px;
+      background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+      border-radius: 20px;
+    }
+
+    .color-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 4px solid white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .color-btn:hover {
+      transform: scale(1.3);
+    }
+
+    .color-btn.active {
+      border-color: #2d3561;
+      transform: scale(1.4);
+    }
+
+    #drawingCanvas {
+      border: 5px solid #ff6b6b;
+      border-radius: 15px;
+      cursor: crosshair;
+      background: white;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      display: block;
+      margin: 20px auto;
+      max-width: 100%;
+      touch-action: none;
+    }
+
+    .story-builder {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .story-section {
+      margin-bottom: 25px;
+      animation: slideInLeft 0.6s ease backwards;
+    }
+
+    .story-section:nth-child(1) { animation-delay: 0.1s; }
+    .story-section:nth-child(2) { animation-delay: 0.2s; }
+    .story-section:nth-child(3) { animation-delay: 0.3s; }
+    .story-section:nth-child(4) { animation-delay: 0.4s; }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .story-label {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.3em;
+      color: #ff6b6b;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .story-input {
+      width: 100%;
+      padding: 15px;
+      font-size: 1.1em;
+      border: 3px solid #ff6b6b;
+      border-radius: 15px;
+      font-family: 'Comic Neue', cursive;
+      resize: vertical;
+      transition: all 0.3s ease;
+    }
+
+    .story-input:focus {
+      outline: none;
+      box-shadow: 0 0 30px rgba(255, 107, 107, 0.5);
+      transform: scale(1.02);
+      border-color: #00b894;
+    }
+
+    .word-suggestions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .suggestion-btn {
+      background: linear-gradient(135deg, #ffecd2, #fcb69f);
+      border: 2px solid #ff6b6b;
+      padding: 8px 15px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-family: 'Comic Neue', cursive;
+      font-weight: 700;
+      transition: all 0.3s ease;
+    }
+
+    .suggestion-btn:hover {
+      transform: scale(1.1);
+      background: linear-gradient(135deg, #ff6b6b, #ff8787);
+      color: white;
+    }
+
+    .story-output {
+      background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+      padding: 30px;
+      border-radius: 20px;
+      margin-top: 30px;
+      font-size: 1.3em;
+      line-height: 1.8;
+      color: #2d3561;
+      min-height: 200px;
+      border: 4px solid #ff6b6b;
+    }
+
+    .action-btns {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #ff6b6b, #ff8787);
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      font-size: 1.2em;
+      font-family: 'Fredoka One', cursive;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 10px 30px rgba(255, 107, 107, 0.6);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #00b894, #00cec9);
+    }
+
+    .btn-warning {
+      background: linear-gradient(135deg, #fdcb6e, #e17055);
+    }
+
+    .back-btn {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    @keyframes bounceIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.3);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-15px);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2.5em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎨 Creative Zone! 🎨</h1>
+      <p class="subtitle">Express your creativity! ✨</p>
+    </header>
+
+    <!-- Activity Selector -->
+    <div class="activities-grid" id="activitySelector">
+      <div class="activity-card" onclick="goToDrawing()">
+        <div class="activity-icon">🖌️</div>
+        <div class="activity-title">Computer Drawing</div>
+        <div class="activity-desc">Draw with your mouse!</div>
+      </div>
+
+      <div class="activity-card" onclick="goToStory()">
+        <div class="activity-icon">📖</div>
+        <div class="activity-title">Story Maker</div>
+        <div class="activity-desc">Create computer stories!</div>
+      </div>
+    </div>
+
+    <!-- Drawing Activity -->
+    <div class="activity-container" id="drawingActivity">
+      <div class="activity-header">
+        <h2>🖌️ Computer Drawing</h2>
+        <p style="color: #666;">Draw anything you want!</p>
+      </div>
+
+      <div class="drawing-tools">
+        <button class="tool-btn active" onclick="setTool('draw')">✏️ Draw</button>
+        <button class="tool-btn" onclick="setTool('erase')">🧹 Erase</button>
+        <button class="tool-btn" onclick="setBrush('small')">● Small</button>
+        <button class="tool-btn" onclick="setBrush('medium')">● Medium</button>
+        <button class="tool-btn" onclick="setBrush('large')">● Large</button>
+      </div>
+
+      <div class="color-picker">
+        <div class="color-btn active" style="background: #000000;" onclick="setColor('#000000')"></div>
+        <div class="color-btn" style="background: #ff6b6b;" onclick="setColor('#ff6b6b')"></div>
+        <div class="color-btn" style="background: #4ecdc4;" onclick="setColor('#4ecdc4')"></div>
+        <div class="color-btn" style="background: #45b7d1;" onclick="setColor('#45b7d1')"></div>
+        <div class="color-btn" style="background: #f7b731;" onclick="setColor('#f7b731')"></div>
+        <div class="color-btn" style="background: #5f27cd;" onclick="setColor('#5f27cd')"></div>
+        <div class="color-btn" style="background: #00d2d3;" onclick="setColor('#00d2d3')"></div>
+        <div class="color-btn" style="background: #ff9ff3;" onclick="setColor('#ff9ff3')"></div>
+      </div>
+
+      <canvas id="drawingCanvas" width="800" height="500"></canvas>
+
+      <div class="action-btns">
+        <button class="btn btn-success" onclick="addSticker()">💻 Add Stickers</button>
+        <button class="btn btn-warning" onclick="resetCanvas()">🗑️ Clear All</button>
+        <button class="btn" onclick="goBackToMenu()">← Back</button>
+        <a href="index.html" class="btn back-btn">🏠 Home</a>
+      </div>
+    </div>
+
+    <!-- Story Activity -->
+    <div class="activity-container" id="storyActivity">
+      <div class="activity-header">
+        <h2>📖 Computer Story Maker</h2>
+        <p style="color: #666;">Create your own computer adventure!</p>
+      </div>
+
+      <div class="story-builder">
+        <div class="story-section">
+          <label class="story-label">🦸 Main Character (Who?):</label>
+          <input type="text" class="story-input" id="character" placeholder="e.g., A smart computer">
+          <div class="word-suggestions">
+            <button class="suggestion-btn" onclick="fillWord('character', 'A friendly computer')">A friendly computer</button>
+            <button class="suggestion-btn" onclick="fillWord('character', 'A brave robot')">A brave robot</button>
+            <button class="suggestion-btn" onclick="fillWord('character', 'A clever mouse')">A clever mouse</button>
+          </div>
+        </div>
+
+        <div class="story-section">
+          <label class="story-label">🌍 Setting (Where?):</label>
+          <input type="text" class="story-input" id="setting" placeholder="e.g., In a tech city">
+          <div class="word-suggestions">
+            <button class="suggestion-btn" onclick="fillWord('setting', 'In a tech city')">In a tech city</button>
+            <button class="suggestion-btn" onclick="fillWord('setting', 'Inside a computer lab')">Inside a computer lab</button>
+            <button class="suggestion-btn" onclick="fillWord('setting', 'In the digital world')">In the digital world</button>
+          </div>
+        </div>
+
+        <div class="story-section">
+          <label class="story-label">🎯 Problem (What happened?):</label>
+          <input type="text" class="story-input" id="problem" placeholder="e.g., Lost all the files">
+          <div class="word-suggestions">
+            <button class="suggestion-btn" onclick="fillWord('problem', 'The computer crashed')">The computer crashed</button>
+            <button class="suggestion-btn" onclick="fillWord('problem', 'A virus attacked')">A virus attacked</button>
+            <button class="suggestion-btn" onclick="fillWord('problem', 'All data was scrambled')">All data was scrambled</button>
+          </div>
+        </div>
+
+        <div class="story-section">
+          <label class="story-label">✨ Solution (How was it fixed?):</label>
+          <input type="text" class="story-input" id="solution" placeholder="e.g., Used antivirus software">
+          <div class="word-suggestions">
+            <button class="suggestion-btn" onclick="fillWord('solution', 'Used backup files')">Used backup files</button>
+            <button class="suggestion-btn" onclick="fillWord('solution', 'Restarted the system')">Restarted the system</button>
+            <button class="suggestion-btn" onclick="fillWord('solution', 'Asked for help')">Asked for help</button>
+          </div>
+        </div>
+
+        <div class="action-btns" style="margin-top: 20px;">
+          <button class="btn btn-success" onclick="makeStory()">📖 Create Story</button>
+          <button class="btn btn-warning" onclick="resetStory()">🔄 Start Over</button>
+        </div>
+
+        <div class="story-output" id="storyOutput">
+          Your amazing story will appear here! Fill in the blanks above and click "Create Story" 📖
+        </div>
+      </div>
+
+      <div class="action-btns">
+        <button class="btn" onclick="goBackToMenu()">← Back</button>
+        <a href="index.html" class="btn back-btn">🏠 Home</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Drawing variables
+    var canvas = document.getElementById('drawingCanvas');
+    var ctx = null;
+    var drawing = false;
+    var currentColor = '#000000';
+    var tool = 'draw';
+    var brushSize = 5;
+
+    // Navigation functions
+    function goToDrawing() {
+      document.getElementById('activitySelector').style.display = 'none';
+      document.getElementById('drawingActivity').classList.add('active');
+      setupCanvas();
+    }
+
+    function goToStory() {
+      document.getElementById('activitySelector').style.display = 'none';
+      document.getElementById('storyActivity').classList.add('active');
+    }
+
+    function goBackToMenu() {
+      document.querySelectorAll('.activity-container').forEach(function(el) {
+        el.classList.remove('active');
+      });
+      document.getElementById('activitySelector').style.display = 'grid';
+    }
+
+    // Canvas setup
+    function setupCanvas() {
+      canvas = document.getElementById('drawingCanvas');
+      ctx = canvas.getContext('2d');
+      ctx.fillStyle = 'white';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      canvas.onmousedown = startDraw;
+      canvas.onmousemove = doDraw;
+      canvas.onmouseup = stopDraw;
+      canvas.onmouseleave = stopDraw;
+
+      canvas.ontouchstart = function(e) {
+        e.preventDefault();
+        var touch = e.touches[0];
+        var mouseEvent = new MouseEvent('mousedown', {
+          clientX: touch.clientX,
+          clientY: touch.clientY
+        });
+        canvas.dispatchEvent(mouseEvent);
+      };
+
+      canvas.ontouchmove = function(e) {
+        e.preventDefault();
+        var touch = e.touches[0];
+        var mouseEvent = new MouseEvent('mousemove', {
+          clientX: touch.clientX,
+          clientY: touch.clientY
+        });
+        canvas.dispatchEvent(mouseEvent);
+      };
+
+      canvas.ontouchend = function(e) {
+        e.preventDefault();
+        var mouseEvent = new MouseEvent('mouseup', {});
+        canvas.dispatchEvent(mouseEvent);
+      };
+    }
+
+    function getPos(e) {
+      var rect = canvas.getBoundingClientRect();
+      var scaleX = canvas.width / rect.width;
+      var scaleY = canvas.height / rect.height;
+      return {
+        x: (e.clientX - rect.left) * scaleX,
+        y: (e.clientY - rect.top) * scaleY
+      };
+    }
+
+    function startDraw(e) {
+      drawing = true;
+      var pos = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    }
+
+    function doDraw(e) {
+      if (!drawing) return;
+      var pos = getPos(e);
+      
+      ctx.lineWidth = brushSize;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      
+      if (tool === 'draw') {
+        ctx.strokeStyle = currentColor;
+      } else {
+        ctx.strokeStyle = 'white';
+        ctx.lineWidth = brushSize * 3;
+      }
+      
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    }
+
+    function stopDraw() {
+      drawing = false;
+      ctx.beginPath();
+    }
+
+    function setTool(t) {
+      tool = t;
+      var buttons = document.querySelectorAll('.drawing-tools .tool-btn');
+      buttons.forEach(function(btn) { btn.classList.remove('active'); });
+      event.target.classList.add('active');
+    }
+
+    function setColor(c) {
+      currentColor = c;
+      tool = 'draw';
+      var buttons = document.querySelectorAll('.color-btn');
+      buttons.forEach(function(btn) { btn.classList.remove('active'); });
+      event.target.classList.add('active');
+    }
+
+    function setBrush(size) {
+      if (size === 'small') brushSize = 3;
+      else if (size === 'medium') brushSize = 8;
+      else if (size === 'large') brushSize = 15;
+    }
+
+    function resetCanvas() {
+      ctx.fillStyle = 'white';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function addSticker() {
+      var stickers = ['🖥️', '⌨️', '🖱️', '💾', '🔌', '💻', '🖨️', '🔊', '🧠', '💿'];
+      var sticker = stickers[Math.floor(Math.random() * stickers.length)];
+      
+      ctx.font = 'bold 60px Arial';
+      ctx.shadowColor = 'rgba(0,0,0,0.3)';
+      ctx.shadowBlur = 10;
+      ctx.shadowOffsetX = 3;
+      ctx.shadowOffsetY = 3;
+      
+      var x = Math.random() * (canvas.width - 100) + 50;
+      var y = Math.random() * (canvas.height - 100) + 50;
+      
+      ctx.fillText(sticker, x, y);
+      
+      ctx.shadowColor = 'transparent';
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = 0;
+    }
+
+    // Story functions
+    function fillWord(fieldId, word) {
+      document.getElementById(fieldId).value = word;
+    }
+
+    function makeStory() {
+      var character = document.getElementById('character').value || '[Character]';
+      var setting = document.getElementById('setting').value || '[Setting]';
+      var problem = document.getElementById('problem').value || '[Problem]';
+      var solution = document.getElementById('solution').value || '[Solution]';
+
+      var story = '<h3 style="color: #ff6b6b; margin-bottom: 15px;">🌟 Your Amazing Computer Story 🌟</h3>';
+      story += '<p>Once upon a time, there was <strong>' + character + '</strong>. They lived <strong>' + setting + '</strong>.</p>';
+      story += '<p>One day, something unexpected happened: <strong>' + problem + '</strong>! It was a big challenge!</p>';
+      story += '<p>But our hero was clever and <strong>' + solution + '</strong>. Everything turned out great!</p>';
+      story += '<p style="margin-top: 20px; font-size: 1.5em; text-align: center;">🎉 The End! 🎉</p>';
+
+      document.getElementById('storyOutput').innerHTML = story;
+    }
+
+    function resetStory() {
+      document.getElementById('character').value = '';
+      document.getElementById('setting').value = '';
+      document.getElementById('problem').value = '';
+      document.getElementById('solution').value = '';
+      document.getElementById('storyOutput').innerHTML = 'Your amazing story will appear here! Fill in the blanks above and click "Create Story" 📖';
+    }
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learn Computer Parts 🖥️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Comic Neue', cursive;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+      animation: slideDown 0.6s ease-out;
+    }
+
+    h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 3em;
+      color: #fff;
+      text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 1.3em;
+      color: #ffe066;
+      font-weight: 700;
+    }
+
+    .parts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin-bottom: 30px;
+    }
+
+    .part-card {
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .part-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    }
+
+    .part-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #f7b731);
+    }
+
+    .part-icon {
+      font-size: 4em;
+      text-align: center;
+      margin-bottom: 15px;
+      animation: bounce 2s infinite;
+    }
+
+    .part-card:nth-child(2) .part-icon { animation-delay: 0.2s; }
+    .part-card:nth-child(3) .part-icon { animation-delay: 0.4s; }
+    .part-card:nth-child(4) .part-icon { animation-delay: 0.6s; }
+    .part-card:nth-child(5) .part-icon { animation-delay: 0.8s; }
+    .part-card:nth-child(6) .part-icon { animation-delay: 1s; }
+
+    .part-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.5em;
+      color: #2d3561;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .part-description {
+      color: #555;
+      line-height: 1.6;
+      font-size: 1.05em;
+      text-align: center;
+    }
+
+    .part-details {
+      display: none;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 2px dashed #e0e0e0;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .part-details.active {
+      display: block;
+    }
+
+    .fun-fact {
+      background: #fff3cd;
+      padding: 12px;
+      border-radius: 10px;
+      margin-top: 10px;
+      border-left: 4px solid #ffc107;
+      font-weight: 700;
+      color: #856404;
+    }
+
+    .back-btn {
+      background: linear-gradient(135deg, #ff6b6b, #ff8787);
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      font-size: 1.2em;
+      font-family: 'Fredoka One', cursive;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(255,107,107,0.4);
+      transition: all 0.3s ease;
+      display: block;
+      margin: 30px auto;
+    }
+
+    .back-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(255,107,107,0.6);
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes bounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2em;
+      }
+      .subtitle {
+        font-size: 1.1em;
+      }
+      .parts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🖥️ Learn Computer Parts! 🖥️</h1>
+      <p class="subtitle">Click on each part to learn more! 🌟</p>
+    </header>
+
+    <div class="parts-grid">
+      <!-- Monitor -->
+      <div class="part-card" onclick="toggleDetails(this)">
+        <div class="part-icon">🖥️</div>
+        <h2 class="part-title">Monitor</h2>
+        <p class="part-description">The screen where you see everything!</p>
+        <div class="part-details">
+          <p>The monitor is like a TV for your computer! It shows you pictures, videos, games, and everything you do on the computer. Without it, you couldn't see anything! 👀</p>
+          <div class="fun-fact">💡 Fun Fact: The first computer monitors could only show green text on a black screen!</div>
+        </div>
+      </div>
+
+      <!-- Keyboard -->
+      <div class="part-card" onclick="toggleDetails(this)">
+        <div class="part-icon">⌨️</div>
+        <h2 class="part-title">Keyboard</h2>
+        <p class="part-description">Type letters, numbers, and more!</p>
+        <div class="part-details">
+          <p>The keyboard lets you type words, numbers, and symbols. It has lots of keys - letters A to Z, numbers 0 to 9, and special keys like Space and Enter! ✨</p>
+          <div class="fun-fact">💡 Fun Fact: A keyboard has about 104 keys! Can you count them all?</div>
+        </div>
+      </div>
+
+      <!-- Mouse -->
+      <div class="part-card" onclick="toggleDetails(this)">
+        <div class="part-icon">🖱️</div>
+        <h2 class="part-title">Mouse</h2>
+        <p class="part-description">Point, click, and control!</p>
+        <div class="part-details">
+          <p>The mouse helps you point at things on the screen and click on them. Move it around your desk and watch the arrow move on screen! It's called a "mouse" because it looks like one! 🐭</p>
+          <div class="fun-fact">💡 Fun Fact: The first computer mouse was made of wood!</div>
+        </div>
+      </div>
+
+      <!-- CPU (Brain) -->
+      <div class="part-card" onclick="toggleDetails(this)">
+        <div class="part-icon">🧠</div>
+        <h2 class="part-title">CPU (Brain)</h2>
+        <p class="part-description">The computer's super brain!</p>
+        <div class="part-details">
+          <p>The CPU is the "brain" of the computer! It does all the thinking and calculations super fast - millions of things every second! It's hidden inside the computer case. 🚀</p>
+          <div class="fun-fact">💡 Fun Fact: A modern CPU can do billions of calculations in just ONE second!</div>
+        </div>
+      </div>
+
+      <!-- RAM (Memory) -->
+      <div class="part-card" onclick="toggleDetails(this)">
+        <div class="part-icon">💾</div>
+        <h2 class="part-title">RAM (Memory)</h2>
+        <p class="part-description">Short-term memory helper!</p>
+        <div class="part-details">
+          <p>RAM is like the computer's short-term memory. It helps the computer remember what you're doing right now - like playing a game or watching a video. When you turn off the computer, RAM forgets everything! 🔄</p>
+          <div class="fun-fact">💡 Fun Fact: RAM stands for "Random Access Memory" - fancy name for quick memory!</div>
+        </div>
+      </div>
+
+      <!-- Hard Drive -->
+      <div class="part-card" onclick="toggleDetails(this)">
+        <div class="part-icon">💿</div>
+        <h2 class="part-title">Hard Drive</h2>
+        <p class="part-description">Where all your stuff is saved!</p>
+        <div class="part-details">
+          <p>The hard drive is like a giant toy box! It stores all your pictures, games, videos, and files. Even when you turn off the computer, everything stays safe inside! 📦</p>
+          <div class="fun-fact">💡 Fun Fact: Some hard drives can store thousands of movies!</div>
+        </div>
+      </div>
+
+      <!-- Speakers -->
+      <div class="part-card" onclick="toggleDetails(this)">
+        <div class="part-icon">🔊</div>
+        <h2 class="part-title">Speakers</h2>
+        <p class="part-description">Hear the sounds and music!</p>
+        <div class="part-details">
+          <p>Speakers let you hear sounds from the computer - music, game sounds, and videos! Some computers have speakers built-in, while others have separate ones you can plug in. 🎵</p>
+          <div class="fun-fact">💡 Fun Fact: Speakers work by vibrating really fast to make sound waves!</div>
+        </div>
+      </div>
+
+      <!-- Power Supply -->
+      <div class="part-card" onclick="toggleDetails(this)">
+        <div class="part-icon">🔌</div>
+        <h2 class="part-title">Power Supply</h2>
+        <p class="part-description">Gives energy to the computer!</p>
+        <div class="part-details">
+          <p>The power supply gives electricity to all the parts of the computer. It's like giving your computer food so it can work! Without power, the computer won't turn on. ⚡</p>
+          <div class="fun-fact">💡 Fun Fact: A computer uses about as much power as a light bulb!</div>
+        </div>
+      </div>
+
+      <!-- Motherboard -->
+      <div class="part-card" onclick="toggleDetails(this)">
+        <div class="part-icon">🔧</div>
+        <h2 class="part-title">Motherboard</h2>
+        <p class="part-description">Connects everything together!</p>
+        <div class="part-details">
+          <p>The motherboard is like a big puzzle board that connects all the computer parts together! The CPU, RAM, and other parts all plug into it. It helps them all talk to each other! 🌐</p>
+          <div class="fun-fact">💡 Fun Fact: It's called "motherboard" because it's the main board that holds everything!</div>
+        </div>
+      </div>
+    </div>
+
+    <a href="index.html" class="back-btn" style="text-decoration: none; text-align: center;">🏠 Back to Dashboard</a>
+  </div>
+
+  <script>
+    function toggleDetails(card) {
+      const details = card.querySelector('.part-details');
+      details.classList.toggle('active');
+      
+      // Add a fun click animation
+      card.style.transform = 'scale(0.95)';
+      setTimeout(() => {
+        card.style.transform = '';
+      }, 150);
+    }
+  </script>
+</body>
+</html>

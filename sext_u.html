@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎨 Creative Zone</title>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Comic Neue', cursive;
+      background: #f0f8ff;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 { color: #ff5722; }
+    canvas {
+      border: 2px dashed #333;
+      margin: 20px auto;
+      display: block;
+      background: #fff;
+    }
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 8px;
+      border: none;
+      background: #4caf50;
+      color: white;
+    }
+    #story-box {
+      margin-top: 20px;
+      padding: 15px;
+      border: 2px solid #555;
+      background: #fff3cd;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎨 Welcome to Creative Zone!</h1>
+  <p>Here you can draw, make stories, and have fun!</p>
+
+  <!-- Drawing Section -->
+  <h2>🖌️ Computer Drawing</h2>
+  <canvas id="drawingCanvas" width="400" height="300"></canvas><br>
+  <button onclick="clearCanvas()">Clear Drawing</button>
+
+  <!-- Story Maker Section -->
+  <h2>📖 Story Maker</h2>
+  <p>Answer a question and get a funny story!</p>
+  <label>Choose a hero: </label>
+  <select id="hero">
+    <option value="Robot">🤖 Robot</option>
+    <option value="Cat">🐱 Cat</option>
+    <option value="Alien">👽 Alien</option>
+  </select>
+
+  <label>Choose a place: </label>
+  <select id="place">
+    <option value="Computer Lab">💻 Computer Lab</option>
+    <option value="Space">🚀 Space</option>
+    <option value="Jungle">🌴 Jungle</option>
+  </select>
+
+  <button onclick="makeStory()">Generate Story</button>
+
+  <div id="story-box"></div>
+
+  <!-- Extra Fun Feature -->
+  <h2>😂 Fun Feature</h2>
+  <button onclick="randomJoke()">Tell me a Joke!</button>
+  <p id="joke"></p>
+
+<script>
+  // Drawing tool
+  const canvas = document.getElementById("drawingCanvas");
+  const ctx = canvas.getContext("2d");
+  let drawing = false;
+
+  canvas.addEventListener("mousedown", () => drawing = true);
+  canvas.addEventListener("mouseup", () => drawing = false);
+  canvas.addEventListener("mousemove", draw);
+
+  function draw(event) {
+    if (!drawing) return;
+    ctx.fillStyle = "blue";
+    ctx.beginPath();
+    ctx.arc(event.offsetX, event.offsetY, 5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function clearCanvas() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+
+  // Story Maker
+  function makeStory() {
+    const hero = document.getElementById("hero").value;
+    const place = document.getElementById("place").value;
+
+    const endings = [
+      "and saved the world with coding skills!",
+      "and danced until the computer crashed!",
+      "and discovered a secret portal to Minecraft!",
+      "and made everyone laugh with silly jokes!"
+    ];
+
+    const randomEnding = endings[Math.floor(Math.random() * endings.length)];
+    document.getElementById("story-box").innerText =
+      hero + " went to the " + place + " " + randomEnding;
+  }
+
+  // Fun Joke Generator
+  function randomJoke() {
+    const jokes = [
+      "Why did the computer go to the doctor? Because it caught a virus! 🦠",
+      "Why was the computer cold? It left its Windows open! 🪟",
+      "Why did the cat sit on the computer? To keep an eye on the mouse! 🐭"
+    ];
+    document.getElementById("joke").innerText =
+      jokes[Math.floor(Math.random() * jokes.length)];
+  }
+</script>
+
+</body>
+</html>
